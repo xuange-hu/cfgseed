@@ -1,7 +1,7 @@
 # cfgseed
 [![ci](https://github.com/xuange-hu/cfgseed/actions/workflows/ci.yml/badge.svg)](https://github.com/xuange-hu/cfgseed/actions/workflows/ci.yml)
 
-****AI Hulud 蠕虫往仓库种 agent 配置文件——打开文件夹即运行 loader 偷凭据。cfgseed 扫出「新引入的 agent 配置里指向远程 loader」的那一行。**** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
+**AI Hulud 蠕虫往仓库种 agent 配置文件——打开文件夹即运行 loader 偷凭据。cfgseed 扫出「新引入的 agent 配置里指向远程 loader」的那一行。** 零依赖 Python 3.10+；text/json 双出口共用同一份 Report；每条结论带可复核证据。
 
 ## 三步跑通
 
