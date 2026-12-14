@@ -24,7 +24,4 @@ jobs:
         with:
           python-version: "3.13"
       - run: python -m pip install -e .
-      # pytest 不是运行时依赖，必须显式装：只装包时 `python -m pytest` 会
-      # ModuleNotFoundError，四个版本一起红，看起来像测试坏了，其实是环境缺件。
-      - run: python -m pip install pytest
       - run: python -m cfgseed --help
