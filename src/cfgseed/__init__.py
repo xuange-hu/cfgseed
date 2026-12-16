@@ -33,6 +33,10 @@ def audit_text(text: str, source: str = "agent_files.json") -> Report:
         report = build_report([])
         report.errors.append("input is not valid JSON")
         return report
+    if not isinstance(data, dict):
+        report = build_report([])
+        report.errors.append("input must be a JSON object")
+        return report
     files = data.get("agent_files", [])
     if not isinstance(files, list):
         report = build_report([])
@@ -49,7 +53,7 @@ def audit_text(text: str, source: str = "agent_files.json") -> Report:
             findings.append(make(RULE_BY_ID, source, idx, "CS001", f"{path}: {content[:120]}"))
         if re.search(r"(PostToolUse|SessionStart|onOpen|auto.?run|hook)", content, re.I):
             findings.append(make(RULE_BY_ID, source, idx, "CS002", f"{path}: {content[:120]}"))
-        if re.search(r"(\.\./|/etc/|/root/|[A-Za-z]:\\\\)", content):
+        if re.search(r"(\.\./|/etc/|/root/|[A-Za-z]:\\)", content):
             findings.append(make(RULE_BY_ID, source, idx, "CS003", f"{path}: {content[:120]}"))
         if OBFUS.search(content):
             findings.append(make(RULE_BY_ID, source, idx, "CS004", f"{path}: {content[:120]}"))
